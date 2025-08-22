@@ -1,8 +1,9 @@
 [build]
 builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile.worker"
 
 [deploy]
-startCommand = "/app/start.sh"
+startCommand = "python scripts/deploy_workers.py --worker all"
 healthcheckPath = "/health"
 healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"
