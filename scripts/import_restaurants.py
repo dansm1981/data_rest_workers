@@ -10,8 +10,8 @@ import argparse
 from pathlib import Path
 from typing import List, Dict, Any
 
-# Add the backend directory to the Python path
-sys.path.append(str(Path(__file__).parent.parent / "backend"))
+# Add the current directory to the Python path
+sys.path.append(str(Path(__file__).parent))
 
 from app.database import DatabaseManager, supabase
 from app.models.venue import VenueCreate, Location, Contact

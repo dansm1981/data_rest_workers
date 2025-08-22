@@ -147,11 +147,11 @@ Or run workers locally for development:
 
 ```bash
 # Run all workers
-python backend/scripts/deploy_workers.py --worker all
+python scripts/deploy_workers.py --worker all
 
 # Run specific workers
-python backend/scripts/deploy_workers.py --worker crawl
-python backend/scripts/deploy_workers.py --worker process
+python scripts/deploy_workers.py --worker crawl
+python scripts/deploy_workers.py --worker process
 ```
 
 ## Configuration Options

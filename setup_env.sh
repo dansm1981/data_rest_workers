@@ -43,7 +43,7 @@ check_railway_cli() {
 # Login to Railway
 login_railway() {
     print_status "Logging in to Railway..."
-    if npx @railway/cli login; then
+    if npx @railway/cli login --browserless; then
         print_success "Logged in to Railway"
     else
         print_error "Failed to login to Railway"
@@ -102,7 +102,7 @@ set_env_vars() {
         echo -n "Enter $var: "
         read -r value
         if [ -n "$value" ]; then
-            npx @railway/cli variables set "$var=$value"
+            npx @railway/cli variables set "$var" "$value"
             print_success "Set $var"
         else
             print_warning "Skipped $var (you can set it later)"
@@ -115,7 +115,7 @@ set_env_vars() {
     # Set optional variables
     for var_default in "${optional_vars[@]}"; do
         IFS='=' read -r var default_value <<< "$var_default"
-        npx @railway/cli variables set "$var=$default_value"
+        npx @railway/cli variables set "$var" "$default_value"
         print_success "Set $var=$default_value"
     done
     

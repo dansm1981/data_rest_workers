@@ -240,7 +240,7 @@ After setting up environment variables:
 
 2. **Set up your database:**
    ```bash
-   python backend/scripts/setup_supabase.py
+   python scripts/setup_supabase.py
    ```
 
 3. **Import your restaurant data:**
@@ -250,7 +250,7 @@ After setting up environment variables:
 
 4. **Start background workers:**
    ```bash
-   python backend/scripts/deploy_workers.py --worker all
+   python scripts/deploy_workers.py --worker all
    ```
 
 ## 📞 Support

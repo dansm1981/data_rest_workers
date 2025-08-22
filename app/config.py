@@ -3,11 +3,19 @@ Configuration settings for the UK Restaurants Data Platform.
 """
 
 from typing import List, Optional
-from pydantic import BaseSettings, Field
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
+    
+    model_config = SettingsConfigDict(
+        env_file='.env',
+        env_file_encoding='utf-8',
+        extra='ignore',
+        case_sensitive=False
+    )
     
     # Application
     app_name: str = "UK Restaurants Data Platform"
@@ -17,7 +25,7 @@ class Settings(BaseSettings):
     # Supabase Configuration
     supabase_url: str = Field(..., env="SUPABASE_URL")
     supabase_key: str = Field(..., env="SUPABASE_KEY")
-    database_url: str = Field(..., env="DATABASE_URL")
+    database_url: Optional[str] = Field(None, env="DATABASE_URL")
     
     # Redis Configuration
     redis_url: str = Field(default="redis://localhost:6379", env="REDIS_URL")
@@ -64,11 +72,19 @@ class Settings(BaseSettings):
     # Rate Limiting
     rate_limit_requests: int = Field(default=60, env="RATE_LIMIT_REQUESTS")
     rate_limit_window: int = Field(default=60, env="RATE_LIMIT_WINDOW")
-    
-    class Config:
-        env_file = ".env"
-        case_sensitive = False
 
 
-# Global settings instance
-settings = Settings()
+# Create settings instance with error handling
+try:
+    settings = Settings()
+except Exception as e:
+    print(f"⚠️  Configuration Error: {e}")
+    print("📋 Required Environment Variables:")
+    print("   SUPABASE_URL - Your Supabase project URL")
+    print("   SUPABASE_KEY - Your Supabase service role key") 
+    print("   SECRET_KEY - A secret key for JWT tokens")
+    print("")
+    print("📋 Optional Environment Variables:")
+    print("   DATABASE_URL - Your PostgreSQL database URL (optional)")
+    print("\n🔧 Set these in Railway → Service → Variables")
+    raise

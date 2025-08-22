@@ -45,6 +45,17 @@ async def health_check():
     )
 
 
+@router.get("/health/simple")
+async def simple_health_check():
+    """Simple health check that doesn't require database connection."""
+    return {
+        "status": "healthy",
+        "timestamp": datetime.utcnow().isoformat(),
+        "version": settings.app_version,
+        "message": "Application is running"
+    }
+
+
 @router.get("/health/detailed")
 async def detailed_health_check():
     """Detailed health check with component status."""

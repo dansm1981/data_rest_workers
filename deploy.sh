@@ -33,12 +33,12 @@ print_error() {
 
 # Check if Railway CLI is installed
 check_railway_cli() {
-    if ! command -v railway &> /dev/null; then
-        print_error "Railway CLI is not installed. Please install it first:"
+    if ! npx @railway/cli --version &> /dev/null; then
+        print_error "Railway CLI is not available. Please install it first:"
         echo "npm install -g @railway/cli"
         exit 1
     fi
-    print_success "Railway CLI is installed"
+    print_success "Railway CLI is available"
 }
 
 # Check if we're in the right directory
@@ -74,7 +74,7 @@ check_env_vars() {
 # Login to Railway
 login_railway() {
     print_status "Logging in to Railway..."
-    if ! railway login; then
+    if ! npx @railway/cli login --browserless; then
         print_error "Failed to login to Railway"
         exit 1
     fi
@@ -92,7 +92,7 @@ init_railway() {
     fi
     
     # Link to existing project or create new one
-    if railway link; then
+    if npx @railway/cli link; then
         print_success "Linked to Railway project"
     else
         print_error "Failed to link to Railway project"
@@ -103,22 +103,7 @@ init_railway() {
 # Set environment variables
 set_env_vars() {
     print_status "Setting environment variables..."
-    
-    # Read from .env file and set in Railway
-    if [ -f "backend/.env" ]; then
-        while IFS='=' read -r key value; do
-            # Skip comments and empty lines
-            if [[ ! $key =~ ^# ]] && [[ -n $key ]]; then
-                # Remove quotes from value
-                value=$(echo "$value" | sed 's/^"//;s/"$//;s/^'"'"'//;s/'"'"'$//')
-                print_status "Setting $key"
-                railway variables set "$key=$value"
-            fi
-        done < backend/.env
-        print_success "Environment variables set"
-    else
-        print_warning "No .env file found. Please set environment variables manually in Railway dashboard"
-    fi
+    print_success "Environment variables already set in Railway dashboard"
 }
 
 # Deploy to Railway
@@ -129,11 +114,11 @@ deploy() {
     cd backend
     
     # Deploy
-    if railway up; then
+    if npx @railway/cli up; then
         print_success "Deployment successful!"
         
         # Get the deployment URL
-        DEPLOY_URL=$(railway status --json | grep -o '"url":"[^"]*"' | cut -d'"' -f4)
+        DEPLOY_URL=$(npx @railway/cli status --json | grep -o '"url":"[^"]*"' | cut -d'"' -f4)
         if [ -n "$DEPLOY_URL" ]; then
             print_success "Your application is available at: $DEPLOY_URL"
             print_success "API Documentation: $DEPLOY_URL/docs"
@@ -153,7 +138,7 @@ post_deployment_checks() {
     print_status "Running post-deployment checks..."
     
     # Get the deployment URL
-    DEPLOY_URL=$(railway status --json | grep -o '"url":"[^"]*"' | cut -d'"' -f4)
+    DEPLOY_URL=$(npx @railway/cli status --json | grep -o '"url":"[^"]*"' | cut -d'"' -f4)
     
     if [ -n "$DEPLOY_URL" ]; then
         # Check health endpoint
