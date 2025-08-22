@@ -4,8 +4,6 @@ dockerfilePath = "Dockerfile.worker"
 
 [deploy]
 startCommand = "python scripts/deploy_workers.py --worker all"
-healthcheckPath = "/health"
-healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"
 numReplicas = 1
 
